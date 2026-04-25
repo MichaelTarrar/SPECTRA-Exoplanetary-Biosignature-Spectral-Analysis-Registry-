@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model SpectralObservation {
+  id                     Int       @id @default(autoincrement())
+  exoplanetName          String
+  hostStarDesignation    String
+  observationTimestamp   DateTime
+  telescopeId            String
+  instrumentUsed         String
+  wavelengthMinNm        Float
+  wavelengthMaxNm        Float
+  methanePpm             Float?
+  oxygenPpm              Float?
+  waterVaporPpm          Float?
+  co2Ppm                 Float?
+  nitrousPpm             Float?
+  dimethylSulfidePpm     Float?
+  biosignatureScore      Float
+  atmosphericPressureBar Float?
+  observationDurationHrs Float
+  dataQualityFlag        String
+  redshiftValue          Float?
+  alertTriggered         Boolean   @default(false)
+  analystNotes           String?
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+
+  @@map("spectral_observations")
+}
